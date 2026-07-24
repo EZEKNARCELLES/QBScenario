@@ -640,233 +640,8 @@
             </div>
         </div>
 
-        <!-- Step 1: Invoice Request -->
-        <div class="scenario-content" id="step1">
-            <div class="step-content">
-                <h2><span class="step-number">1</span> Morning Task</h2>
-                <div class="situation-card">
-                    <div class="situation-icon">📧</div>
-                    <div class="situation-label">9:30 AM - Email Received</div>
-                    <div class="situation-text">
-                        Your sales team forwards you an email: "Hi! We just closed a deal with Martinez Construction Corp. They've ordered $5,500 worth of office furniture. They'll pay us in 30 days. Can you process this?"
-                    </div>
-                </div>
-                <div class="task-label">What should you create in QuickBooks?</div>
-                <div class="choices">
-                    <div class="choice" onclick="selectChoice(1, 'invoice')">
-                        <div class="choice-icon">📄</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Invoice</div>
-                            <div class="choice-desc">Record a sale with payment due later</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(1, 'sales-receipt')">
-                        <div class="choice-icon">🧾</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Sales Receipt</div>
-                            <div class="choice-desc">Record immediate payment at time of sale</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(1, 'estimate')">
-                        <div class="choice-icon">📋</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Estimate</div>
-                            <div class="choice-desc">Provide a quote for potential sale</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(1, 'bill')">
-                        <div class="choice-icon">💳</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Enter Bill</div>
-                            <div class="choice-desc">Record money you owe to a vendor</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="feedback">
-                    <div class="feedback-icon"></div>
-                    <div class="feedback-content">
-                        <div class="feedback-title"></div>
-                        <div class="feedback-text"></div>
-                    </div>
-                </div>
-                <div class="button-container">
-                    <button class="btn btn-primary" id="nextBtn1" onclick="nextStep(1)" disabled>
-                        Continue →
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 2: Vendor Bill -->
-        <div class="scenario-content" id="step2">
-            <div class="step-content">
-                <h2><span class="step-number">2</span> Midday Task</h2>
-                <div class="situation-card">
-                    <div class="situation-icon">📬</div>
-                    <div class="situation-label">11:00 AM - Mail Delivered</div>
-                    <div class="situation-text">
-                        The receptionist brings you a bill from ABC Office Supplies for $850 worth of printer paper and toner. The payment is due in 15 days. The supplies have already been received and verified.
-                    </div>
-                </div>
-                <div class="task-label">What should you do in QuickBooks?</div>
-                <div class="choices">
-                    <div class="choice" onclick="selectChoice(2, 'purchase-order')">
-                        <div class="choice-icon">📝</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Purchase Order</div>
-                            <div class="choice-desc">Order items from vendor (not yet received)</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(2, 'enter-bill')">
-                        <div class="choice-icon">📑</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Enter Bill</div>
-                            <div class="choice-desc">Record amount owed to vendor for received goods</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(2, 'write-check')">
-                        <div class="choice-icon">✍️</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Write Check</div>
-                            <div class="choice-desc">Make immediate payment to vendor</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(2, 'invoice')">
-                        <div class="choice-icon">📄</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Invoice</div>
-                            <div class="choice-desc">Bill a customer for goods or services</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="feedback">
-                    <div class="feedback-icon"></div>
-                    <div class="feedback-content">
-                        <div class="feedback-title"></div>
-                        <div class="feedback-text"></div>
-                    </div>
-                </div>
-                <div class="button-container">
-                    <button class="btn btn-primary" id="nextBtn2" onclick="nextStep(2)" disabled>
-                        Continue →
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 3: Receive Payment -->
-        <div class="scenario-content" id="step3">
-            <div class="step-content">
-                <h2><span class="step-number">3</span> Afternoon Task</h2>
-                <div class="situation-card">
-                    <div class="situation-icon">💰</div>
-                    <div class="situation-label">2:00 PM - Payment Received</div>
-                    <div class="situation-text">
-                        Great news! Johnson Electronics just sent a check for $3,200 to pay off their outstanding invoice from last month (Invoice #1047). The check has been verified and is ready to be recorded.
-                    </div>
-                </div>
-                <div class="task-label">How do you record this in QuickBooks?</div>
-                <div class="choices">
-                    <div class="choice" onclick="selectChoice(3, 'sales-receipt')">
-                        <div class="choice-icon">🧾</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Sales Receipt</div>
-                            <div class="choice-desc">Record a new sale with immediate payment</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(3, 'receive-payment')">
-                        <div class="choice-icon">💵</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Receive Payment</div>
-                            <div class="choice-desc">Apply payment to existing customer invoice</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(3, 'deposit')">
-                        <div class="choice-icon">🏦</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Make Deposit</div>
-                            <div class="choice-desc">Record money going into bank account</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(3, 'credit-memo')">
-                        <div class="choice-icon">📋</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Create Credit Memo</div>
-                            <div class="choice-desc">Issue credit for returned goods or refunds</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="feedback">
-                    <div class="feedback-icon"></div>
-                    <div class="feedback-content">
-                        <div class="feedback-title"></div>
-                        <div class="feedback-text"></div>
-                    </div>
-                </div>
-                <div class="button-container">
-                    <button class="btn btn-primary" id="nextBtn3" onclick="nextStep(3)" disabled>
-                        Continue →
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 4: Management Report -->
-        <div class="scenario-content" id="step4">
-            <div class="step-content">
-                <h2><span class="step-number">4</span> End of Day Task</h2>
-                <div class="situation-card">
-                    <div class="situation-icon">👔</div>
-                    <div class="situation-label">4:30 PM - Manager Request</div>
-                    <div class="situation-text">
-                        Your manager stops by your desk: "I need to prepare for tomorrow's board meeting. Can you pull a report showing our total revenue, expenses, and net profit for this month? I need to see how we're performing financially."
-                    </div>
-                </div>
-                <div class="task-label">Which report should you generate?</div>
-                <div class="choices">
-                    <div class="choice" onclick="selectChoice(4, 'balance-sheet')">
-                        <div class="choice-icon">⚖️</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Balance Sheet</div>
-                            <div class="choice-desc">Shows assets, liabilities, and equity at a point in time</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(4, 'ar-aging')">
-                        <div class="choice-icon">📊</div>
-                        <div class="choice-content">
-                            <div class="choice-title">A/R Aging Summary</div>
-                            <div class="choice-desc">Shows outstanding customer invoices by age</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(4, 'profit-loss')">
-                        <div class="choice-icon">📈</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Profit & Loss Report</div>
-                            <div class="choice-desc">Shows revenue, expenses, and net income over time</div>
-                        </div>
-                    </div>
-                    <div class="choice" onclick="selectChoice(4, 'cash-flow')">
-                        <div class="choice-icon">💸</div>
-                        <div class="choice-content">
-                            <div class="choice-title">Statement of Cash Flows</div>
-                            <div class="choice-desc">Shows cash movement in/out of business</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="feedback">
-                    <div class="feedback-icon"></div>
-                    <div class="feedback-content">
-                        <div class="feedback-title"></div>
-                        <div class="feedback-text"></div>
-                    </div>
-                </div>
-                <div class="button-container">
-                    <button class="btn btn-primary" id="nextBtn4" onclick="nextStep(4)" disabled>
-                        Complete Day →
-                    </button>
-                </div>
-            </div>
-        </div>
+        <!-- Scenario steps (rendered from stepData by renderSteps) -->
+        <div id="stepsContainer"></div>
 
         <!-- Completion Screen -->
         <div class="scenario-content" id="completion">
@@ -878,36 +653,7 @@
                 </p>
                 <div class="summary-box">
                     <div class="summary-title">📋 Today's Completed Tasks</div>
-                    <div class="summary-items">
-                        <div class="summary-item">
-                            <div class="summary-item-number">1</div>
-                            <div class="summary-item-text">
-                                <div class="summary-item-label">9:30 AM - Customer Sale</div>
-                                <div class="summary-item-action">Created Invoice for Martinez Construction</div>
-                            </div>
-                        </div>
-                        <div class="summary-item">
-                            <div class="summary-item-number">2</div>
-                            <div class="summary-item-text">
-                                <div class="summary-item-label">11:00 AM - Vendor Bill</div>
-                                <div class="summary-item-action">Entered Bill from ABC Office Supplies</div>
-                            </div>
-                        </div>
-                        <div class="summary-item">
-                            <div class="summary-item-number">3</div>
-                            <div class="summary-item-text">
-                                <div class="summary-item-label">2:00 PM - Customer Payment</div>
-                                <div class="summary-item-action">Received Payment from Johnson Electronics</div>
-                            </div>
-                        </div>
-                        <div class="summary-item">
-                            <div class="summary-item-number">4</div>
-                            <div class="summary-item-text">
-                                <div class="summary-item-label">4:30 PM - Management Request</div>
-                                <div class="summary-item-action">Generated Profit & Loss Report</div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="summary-items" id="summaryItems"></div>
                 </div>
                 <p class="completion-message">
                     You've demonstrated that you understand when to use different transaction types and reports in QuickBooks Desktop. These are essential skills for any successful bookkeeper!
@@ -922,13 +668,28 @@
     </div>
 
     <script>
-        let currentStep = 0;
         const totalSteps = 4;
+        let currentStep = 0;
         let decisions = [];
 
-        const scenarioData = {
+        // Single source of truth for every step: situation, choices, feedback
+        // and the end-of-day summary. All step markup and the choice icon map
+        // are derived from this data.
+        const stepData = {
             1: {
+                heading: 'Morning Task',
+                time: '9:30 AM - Email Received',
+                situationIcon: '\uD83D\uDCE7',
+                situation: 'Your sales team forwards you an email: "Hi! We just closed a deal with Martinez Construction Corp. They\'ve ordered $5,500 worth of office furniture. They\'ll pay us in 30 days. Can you process this?"',
+                task: 'What should you create in QuickBooks?',
+                nextLabel: 'Continue \u2192',
                 correct: 'invoice',
+                choices: [
+                    { key: 'invoice', icon: '\uD83D\uDCC4', title: 'Create Invoice', desc: 'Record a sale with payment due later' },
+                    { key: 'sales-receipt', icon: '\uD83E\uDDFE', title: 'Create Sales Receipt', desc: 'Record immediate payment at time of sale' },
+                    { key: 'estimate', icon: '\uD83D\uDCCB', title: 'Create Estimate', desc: 'Provide a quote for potential sale' },
+                    { key: 'bill', icon: '\uD83D\uDCB3', title: 'Enter Bill', desc: 'Record money you owe to a vendor' }
+                ],
                 correctFeedback: {
                     title: 'Perfect Choice!',
                     text: 'You correctly created an Invoice. Since the customer will pay in 30 days (not immediately), an invoice is the right transaction type. This records the sale and creates an account receivable.'
@@ -936,10 +697,23 @@
                 incorrectFeedback: {
                     title: 'Not Quite',
                     text: 'The correct answer is Invoice. A Sales Receipt is for immediate payment, an Estimate is just a quote, and a Bill is for money you owe vendors. Since payment is due in 30 days, use an Invoice to record the sale and account receivable.'
-                }
+                },
+                summary: { label: '9:30 AM - Customer Sale', action: 'Created Invoice for Martinez Construction' }
             },
             2: {
+                heading: 'Midday Task',
+                time: '11:00 AM - Mail Delivered',
+                situationIcon: '\uD83D\uDCEC',
+                situation: 'The receptionist brings you a bill from ABC Office Supplies for $850 worth of printer paper and toner. The payment is due in 15 days. The supplies have already been received and verified.',
+                task: 'What should you do in QuickBooks?',
+                nextLabel: 'Continue \u2192',
                 correct: 'enter-bill',
+                choices: [
+                    { key: 'purchase-order', icon: '\uD83D\uDCDD', title: 'Create Purchase Order', desc: 'Order items from vendor (not yet received)' },
+                    { key: 'enter-bill', icon: '\uD83D\uDCD1', title: 'Enter Bill', desc: 'Record amount owed to vendor for received goods' },
+                    { key: 'write-check', icon: '\u270D\uFE0F', title: 'Write Check', desc: 'Make immediate payment to vendor' },
+                    { key: 'invoice', icon: '\uD83D\uDCC4', title: 'Create Invoice', desc: 'Bill a customer for goods or services' }
+                ],
                 correctFeedback: {
                     title: 'Excellent!',
                     text: 'You correctly chose to Enter Bill. Since you received the supplies and have a bill with payment due later, entering the bill records what you owe (accounts payable) and tracks it until you pay.'
@@ -947,10 +721,23 @@
                 incorrectFeedback: {
                     title: 'Not Quite',
                     text: 'The correct answer is Enter Bill. A Purchase Order is for ordering (not receiving), Write Check is for immediate payment, and Invoice is for customer sales. Since you received goods with payment due later, enter the bill to record accounts payable.'
-                }
+                },
+                summary: { label: '11:00 AM - Vendor Bill', action: 'Entered Bill from ABC Office Supplies' }
             },
             3: {
+                heading: 'Afternoon Task',
+                time: '2:00 PM - Payment Received',
+                situationIcon: '\uD83D\uDCB0',
+                situation: 'Great news! Johnson Electronics just sent a check for $3,200 to pay off their outstanding invoice from last month (Invoice #1047). The check has been verified and is ready to be recorded.',
+                task: 'How do you record this in QuickBooks?',
+                nextLabel: 'Continue \u2192',
                 correct: 'receive-payment',
+                choices: [
+                    { key: 'sales-receipt', icon: '\uD83E\uDDFE', title: 'Create Sales Receipt', desc: 'Record a new sale with immediate payment' },
+                    { key: 'receive-payment', icon: '\uD83D\uDCB5', title: 'Receive Payment', desc: 'Apply payment to existing customer invoice' },
+                    { key: 'deposit', icon: '\uD83C\uDFE6', title: 'Make Deposit', desc: 'Record money going into bank account' },
+                    { key: 'credit-memo', icon: '\uD83D\uDCCB', title: 'Create Credit Memo', desc: 'Issue credit for returned goods or refunds' }
+                ],
                 correctFeedback: {
                     title: 'Great Job!',
                     text: 'You correctly chose Receive Payment. This applies the check to the existing invoice, reduces accounts receivable, and properly tracks the payment against Invoice #1047.'
@@ -958,20 +745,111 @@
                 incorrectFeedback: {
                     title: 'Not Quite',
                     text: 'The correct answer is Receive Payment. Sales Receipt is for new sales, Deposit doesn\'t link to the invoice, and Credit Memo is for returns/refunds. Since this pays an existing invoice, use Receive Payment to properly apply it.'
-                }
+                },
+                summary: { label: '2:00 PM - Customer Payment', action: 'Received Payment from Johnson Electronics' }
             },
             4: {
+                heading: 'End of Day Task',
+                time: '4:30 PM - Manager Request',
+                situationIcon: '\uD83D\uDC54',
+                situation: 'Your manager stops by your desk: "I need to prepare for tomorrow\'s board meeting. Can you pull a report showing our total revenue, expenses, and net profit for this month? I need to see how we\'re performing financially."',
+                task: 'Which report should you generate?',
+                nextLabel: 'Complete Day \u2192',
                 correct: 'profit-loss',
+                choices: [
+                    { key: 'balance-sheet', icon: '\u2696\uFE0F', title: 'Balance Sheet', desc: 'Shows assets, liabilities, and equity at a point in time' },
+                    { key: 'ar-aging', icon: '\uD83D\uDCCA', title: 'A/R Aging Summary', desc: 'Shows outstanding customer invoices by age' },
+                    { key: 'profit-loss', icon: '\uD83D\uDCC8', title: 'Profit & Loss Report', desc: 'Shows revenue, expenses, and net income over time' },
+                    { key: 'cash-flow', icon: '\uD83D\uDCB8', title: 'Statement of Cash Flows', desc: 'Shows cash movement in/out of business' }
+                ],
                 correctFeedback: {
                     title: 'Perfect!',
-                    text: 'You correctly selected the Profit & Loss Report. This report shows total revenue, all expenses, and calculates net profit/loss over a period—exactly what your manager needs for the board meeting.'
+                    text: 'You correctly selected the Profit & Loss Report. This report shows total revenue, all expenses, and calculates net profit/loss over a period\u2014exactly what your manager needs for the board meeting.'
                 },
                 incorrectFeedback: {
                     title: 'Not Quite',
                     text: 'The correct answer is Profit & Loss Report. The Balance Sheet shows financial position, not performance. A/R Aging shows unpaid invoices, and Cash Flow shows cash movement. For revenue, expenses, and profit, always use Profit & Loss.'
-                }
+                },
+                summary: { label: '4:30 PM - Management Request', action: 'Generated Profit & Loss Report' }
             }
         };
+
+        const stepOrder = Object.keys(stepData).map(Number).sort((a, b) => a - b);
+
+        // Escape text destined for HTML attributes / markup.
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Build "<div class=choice>" markup for a single choice.
+        function choiceHtml(step, choice) {
+            return `
+                    <div class="choice" data-choice="${escapeHtml(choice.key)}" onclick="selectChoice(${step}, '${choice.key}')">
+                        <div class="choice-icon">${choice.icon}</div>
+                        <div class="choice-content">
+                            <div class="choice-title">${escapeHtml(choice.title)}</div>
+                            <div class="choice-desc">${escapeHtml(choice.desc)}</div>
+                        </div>
+                    </div>`;
+        }
+
+        // Build the full "<div class=scenario-content>" markup for a step.
+        function stepHtml(step, data) {
+            return `
+        <div class="scenario-content" id="step${step}">
+            <div class="step-content">
+                <h2><span class="step-number">${step}</span> ${escapeHtml(data.heading)}</h2>
+                <div class="situation-card">
+                    <div class="situation-icon">${data.situationIcon}</div>
+                    <div class="situation-label">${escapeHtml(data.time)}</div>
+                    <div class="situation-text">
+                        ${escapeHtml(data.situation)}
+                    </div>
+                </div>
+                <div class="task-label">${escapeHtml(data.task)}</div>
+                <div class="choices">${data.choices.map(c => choiceHtml(step, c)).join('')}
+                </div>
+                <div class="feedback">
+                    <div class="feedback-icon"></div>
+                    <div class="feedback-content">
+                        <div class="feedback-title"></div>
+                        <div class="feedback-text"></div>
+                    </div>
+                </div>
+                <div class="button-container">
+                    <button class="btn btn-primary" id="nextBtn${step}" onclick="nextStep(${step})" disabled>
+                        ${escapeHtml(data.nextLabel)}
+                    </button>
+                </div>
+            </div>
+        </div>`;
+        }
+
+        // (Re)render every step from stepData. Also serves as the reset path.
+        function renderSteps() {
+            document.getElementById('stepsContainer').innerHTML =
+                stepOrder.map(step => stepHtml(step, stepData[step])).join('\n');
+        }
+
+        // Render the end-of-day summary from each step's summary data.
+        function renderSummary() {
+            document.getElementById('summaryItems').innerHTML = stepOrder.map(step => {
+                const { label, action } = stepData[step].summary;
+                return `
+                        <div class="summary-item">
+                            <div class="summary-item-number">${step}</div>
+                            <div class="summary-item-text">
+                                <div class="summary-item-label">${escapeHtml(label)}</div>
+                                <div class="summary-item-action">${escapeHtml(action)}</div>
+                            </div>
+                        </div>`;
+            }).join('');
+        }
 
         function startScenario() {
             document.getElementById('intro').classList.remove('active');
@@ -981,47 +859,40 @@
         }
 
         function selectChoice(step, choice) {
-            const stepData = scenarioData[step];
-            const isCorrect = choice === stepData.correct;
-            
-            // Disable all choices
-            const choices = document.querySelectorAll(`#step${step} .choice`);
-            choices.forEach(c => {
+            const data = stepData[step];
+            const isCorrect = choice === data.correct;
+
+            // Disable all choices and mark the chosen (and correct) ones.
+            document.querySelectorAll(`#step${step} .choice`).forEach(c => {
                 c.classList.add('disabled');
-                if (c.getAttribute('onclick').includes(choice)) {
+                const key = c.dataset.choice;
+                if (key === choice) {
                     c.classList.add(isCorrect ? 'correct' : 'incorrect');
-                    if (isCorrect) {
-                        c.querySelector('.choice-icon').textContent = '✓';
-                    } else {
-                        c.querySelector('.choice-icon').textContent = '✗';
-                    }
+                    c.querySelector('.choice-icon').textContent = isCorrect ? '\u2713' : '\u2717';
                 }
-                // Show correct answer if user chose wrong
-                if (!isCorrect && c.getAttribute('onclick').includes(stepData.correct)) {
+                if (!isCorrect && key === data.correct) {
                     c.classList.add('correct');
-                    c.querySelector('.choice-icon').textContent = '✓';
+                    c.querySelector('.choice-icon').textContent = '\u2713';
                 }
             });
 
             // Show feedback
             const feedback = document.querySelector(`#step${step} .feedback`);
-            const feedbackData = isCorrect ? stepData.correctFeedback : stepData.incorrectFeedback;
-            
+            const feedbackData = isCorrect ? data.correctFeedback : data.incorrectFeedback;
+
             feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
-            feedback.querySelector('.feedback-icon').textContent = isCorrect ? '✅' : '❌';
+            feedback.querySelector('.feedback-icon').textContent = isCorrect ? '\u2705' : '\u274C';
             feedback.querySelector('.feedback-title').textContent = feedbackData.title;
             feedback.querySelector('.feedback-text').textContent = feedbackData.text;
 
-            // Enable next button
             document.getElementById(`nextBtn${step}`).disabled = false;
 
-            // Store decision
             decisions[step - 1] = { step, choice, isCorrect };
         }
 
         function nextStep(step) {
             document.getElementById(`step${step}`).classList.remove('active');
-            
+
             if (step < totalSteps) {
                 currentStep = step + 1;
                 document.getElementById(`step${currentStep}`).classList.add('active');
@@ -1032,7 +903,6 @@
         }
 
         function updateProgress() {
-            // Update step indicators
             document.querySelectorAll('.progress-step').forEach((step, index) => {
                 if (index < currentStep) {
                     step.classList.add('completed');
@@ -1045,7 +915,6 @@
                 }
             });
 
-            // Update progress bar
             const progress = (currentStep / 5) * 100;
             document.getElementById('progressFill').style.width = progress + '%';
         }
@@ -1057,52 +926,24 @@
         }
 
         function restartScenario() {
-            // Reset all variables
             currentStep = 0;
             decisions = [];
 
-            // Reset all steps
+            // Re-rendering the steps restores fresh markup, icons and state.
+            renderSteps();
+
             document.querySelectorAll('.scenario-content').forEach(content => {
                 content.classList.remove('active');
             });
 
-            // Reset all choices
-            document.querySelectorAll('.choice').forEach(choice => {
-                choice.classList.remove('selected', 'correct', 'incorrect', 'disabled');
-                const icon = choice.querySelector('.choice-icon');
-                const onclick = choice.getAttribute('onclick');
-                if (onclick.includes('invoice')) icon.textContent = '📄';
-                else if (onclick.includes('sales-receipt')) icon.textContent = '🧾';
-                else if (onclick.includes('estimate')) icon.textContent = '📋';
-                else if (onclick.includes('bill')) icon.textContent = '💳';
-                else if (onclick.includes('purchase-order')) icon.textContent = '📝';
-                else if (onclick.includes('enter-bill')) icon.textContent = '📑';
-                else if (onclick.includes('write-check')) icon.textContent = '✍️';
-                else if (onclick.includes('receive-payment')) icon.textContent = '💵';
-                else if (onclick.includes('deposit')) icon.textContent = '🏦';
-                else if (onclick.includes('credit-memo')) icon.textContent = '📋';
-                else if (onclick.includes('balance-sheet')) icon.textContent = '⚖️';
-                else if (onclick.includes('ar-aging')) icon.textContent = '📊';
-                else if (onclick.includes('profit-loss')) icon.textContent = '📈';
-                else if (onclick.includes('cash-flow')) icon.textContent = '💸';
-            });
-
-            // Hide all feedback
-            document.querySelectorAll('.feedback').forEach(fb => {
-                fb.classList.remove('show', 'correct', 'incorrect');
-            });
-
-            // Disable all next buttons
-            for (let i = 1; i <= totalSteps; i++) {
-                document.getElementById(`nextBtn${i}`).disabled = true;
-            }
-
-            // Show intro
+            document.getElementById('completion').classList.remove('active');
             document.getElementById('intro').classList.add('active');
-            
-            // Reset progress
+
             updateProgress();
         }
+
+        renderSteps();
+        renderSummary();
     </script>
 </body>
 </html>
