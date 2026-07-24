@@ -926,6 +926,68 @@
         const totalSteps = 4;
         let decisions = [];
 
+        // --- Error handling utilities ---
+        // The UI is driven entirely by inline onclick handlers. Without this
+        // layer, any exception is swallowed by the browser (it only reaches the
+        // console) and the user is left with a frozen screen and no explanation.
+
+        // Surface an error to the user instead of failing silently.
+        function showError(message) {
+            let banner = document.getElementById('errorBanner');
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'errorBanner';
+                banner.setAttribute('role', 'alert');
+                banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:1000;' +
+                    'background:#dc3545;color:#fff;padding:14px 20px;text-align:center;' +
+                    'font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.2);';
+                document.body.appendChild(banner);
+            }
+            banner.textContent = '⚠️ ' + message;
+            banner.style.display = 'block';
+        }
+
+        function clearError() {
+            const banner = document.getElementById('errorBanner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // Look up a required element, throwing a descriptive error (rather than
+        // returning null and causing an opaque "Cannot read properties of null").
+        function requireEl(id) {
+            const el = document.getElementById(id);
+            if (!el) throw new Error('Missing required element: #' + id);
+            return el;
+        }
+
+        function requireChild(parent, selector) {
+            const el = parent && parent.querySelector(selector);
+            if (!el) throw new Error('Missing required element: ' + selector);
+            return el;
+        }
+
+        // Wrap an action so failures are logged and shown to the user with
+        // context, instead of being silently swallowed by the inline handler.
+        function runAction(name, fn) {
+            try {
+                clearError();
+                fn();
+            } catch (err) {
+                console.error('Error during "' + name + '":', err);
+                showError('Something went wrong (' + name + '). Please reload the page and try again.');
+            }
+        }
+
+        // Catch anything the wrappers miss so it is never silently swallowed.
+        window.addEventListener('error', function (event) {
+            console.error('Unhandled error:', event.error || event.message);
+            showError('An unexpected error occurred. Please reload the page.');
+        });
+        window.addEventListener('unhandledrejection', function (event) {
+            console.error('Unhandled promise rejection:', event.reason);
+            showError('An unexpected error occurred. Please reload the page.');
+        });
+
         const scenarioData = {
             1: {
                 correct: 'invoice',
@@ -974,61 +1036,77 @@
         };
 
         function startScenario() {
-            document.getElementById('intro').classList.remove('active');
-            document.getElementById('step1').classList.add('active');
-            currentStep = 1;
-            updateProgress();
+            runAction('startScenario', () => {
+                requireEl('intro').classList.remove('active');
+                requireEl('step1').classList.add('active');
+                currentStep = 1;
+                updateProgress();
+            });
         }
 
         function selectChoice(step, choice) {
-            const stepData = scenarioData[step];
-            const isCorrect = choice === stepData.correct;
-            
-            // Disable all choices
-            const choices = document.querySelectorAll(`#step${step} .choice`);
-            choices.forEach(c => {
-                c.classList.add('disabled');
-                if (c.getAttribute('onclick').includes(choice)) {
-                    c.classList.add(isCorrect ? 'correct' : 'incorrect');
-                    if (isCorrect) {
-                        c.querySelector('.choice-icon').textContent = '✓';
-                    } else {
-                        c.querySelector('.choice-icon').textContent = '✗';
+            runAction('selectChoice', () => {
+                const stepData = scenarioData[step];
+                if (!stepData) throw new Error('Unknown scenario step: ' + step);
+
+                const choices = document.querySelectorAll(`#step${step} .choice`);
+                if (choices.length === 0) throw new Error('No choices found for step ' + step);
+
+                let matchedSelection = false;
+                let matchedCorrect = false;
+                const isCorrect = choice === stepData.correct;
+
+                // Disable all choices
+                choices.forEach(c => {
+                    c.classList.add('disabled');
+                    const onclick = c.getAttribute('onclick') || '';
+                    if (onclick.includes(`'${choice}'`)) {
+                        matchedSelection = true;
+                        c.classList.add(isCorrect ? 'correct' : 'incorrect');
+                        requireChild(c, '.choice-icon').textContent = isCorrect ? '✓' : '✗';
                     }
+                    // Show correct answer if user chose wrong
+                    if (!isCorrect && onclick.includes(`'${stepData.correct}'`)) {
+                        matchedCorrect = true;
+                        c.classList.add('correct');
+                        requireChild(c, '.choice-icon').textContent = '✓';
+                    }
+                });
+
+                if (!matchedSelection) throw new Error('Unknown choice "' + choice + '" for step ' + step);
+                if (!isCorrect && !matchedCorrect) {
+                    throw new Error('Correct choice "' + stepData.correct + '" not found for step ' + step);
                 }
-                // Show correct answer if user chose wrong
-                if (!isCorrect && c.getAttribute('onclick').includes(stepData.correct)) {
-                    c.classList.add('correct');
-                    c.querySelector('.choice-icon').textContent = '✓';
-                }
+
+                // Show feedback
+                const feedback = requireChild(document, `#step${step} .feedback`);
+                const feedbackData = isCorrect ? stepData.correctFeedback : stepData.incorrectFeedback;
+
+                feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+                requireChild(feedback, '.feedback-icon').textContent = isCorrect ? '✅' : '❌';
+                requireChild(feedback, '.feedback-title').textContent = feedbackData.title;
+                requireChild(feedback, '.feedback-text').textContent = feedbackData.text;
+
+                // Enable next button
+                requireEl(`nextBtn${step}`).disabled = false;
+
+                // Store decision
+                decisions[step - 1] = { step, choice, isCorrect };
             });
-
-            // Show feedback
-            const feedback = document.querySelector(`#step${step} .feedback`);
-            const feedbackData = isCorrect ? stepData.correctFeedback : stepData.incorrectFeedback;
-            
-            feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
-            feedback.querySelector('.feedback-icon').textContent = isCorrect ? '✅' : '❌';
-            feedback.querySelector('.feedback-title').textContent = feedbackData.title;
-            feedback.querySelector('.feedback-text').textContent = feedbackData.text;
-
-            // Enable next button
-            document.getElementById(`nextBtn${step}`).disabled = false;
-
-            // Store decision
-            decisions[step - 1] = { step, choice, isCorrect };
         }
 
         function nextStep(step) {
-            document.getElementById(`step${step}`).classList.remove('active');
-            
-            if (step < totalSteps) {
-                currentStep = step + 1;
-                document.getElementById(`step${currentStep}`).classList.add('active');
-                updateProgress();
-            } else {
-                showCompletion();
-            }
+            runAction('nextStep', () => {
+                requireEl(`step${step}`).classList.remove('active');
+
+                if (step < totalSteps) {
+                    currentStep = step + 1;
+                    requireEl(`step${currentStep}`).classList.add('active');
+                    updateProgress();
+                } else {
+                    showCompletion();
+                }
+            });
         }
 
         function updateProgress() {
@@ -1047,61 +1125,73 @@
 
             // Update progress bar
             const progress = (currentStep / 5) * 100;
-            document.getElementById('progressFill').style.width = progress + '%';
+            requireEl('progressFill').style.width = progress + '%';
         }
 
         function showCompletion() {
-            document.getElementById('completion').classList.add('active');
+            requireEl('completion').classList.add('active');
             currentStep = 5;
             updateProgress();
         }
 
         function restartScenario() {
-            // Reset all variables
-            currentStep = 0;
-            decisions = [];
+            runAction('restartScenario', () => {
+                // Reset all variables
+                currentStep = 0;
+                decisions = [];
 
-            // Reset all steps
-            document.querySelectorAll('.scenario-content').forEach(content => {
-                content.classList.remove('active');
+                // Reset all steps
+                document.querySelectorAll('.scenario-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                const iconByChoice = {
+                    'invoice': '📄',
+                    'sales-receipt': '🧾',
+                    'estimate': '📋',
+                    'bill': '💳',
+                    'purchase-order': '📝',
+                    'enter-bill': '📑',
+                    'write-check': '✍️',
+                    'receive-payment': '💵',
+                    'deposit': '🏦',
+                    'credit-memo': '📋',
+                    'balance-sheet': '⚖️',
+                    'ar-aging': '📊',
+                    'profit-loss': '📈',
+                    'cash-flow': '💸'
+                };
+
+                // Reset all choices
+                document.querySelectorAll('.choice').forEach(choice => {
+                    choice.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+                    const icon = choice.querySelector('.choice-icon');
+                    if (!icon) return;
+                    const onclick = choice.getAttribute('onclick') || '';
+                    for (const key of Object.keys(iconByChoice)) {
+                        if (onclick.includes(`'${key}'`)) {
+                            icon.textContent = iconByChoice[key];
+                            break;
+                        }
+                    }
+                });
+
+                // Hide all feedback
+                document.querySelectorAll('.feedback').forEach(fb => {
+                    fb.classList.remove('show', 'correct', 'incorrect');
+                });
+
+                // Disable all next buttons
+                for (let i = 1; i <= totalSteps; i++) {
+                    requireEl(`nextBtn${i}`).disabled = true;
+                }
+
+                // Show intro
+                requireEl('intro').classList.add('active');
+
+                // Reset progress
+                updateProgress();
             });
-
-            // Reset all choices
-            document.querySelectorAll('.choice').forEach(choice => {
-                choice.classList.remove('selected', 'correct', 'incorrect', 'disabled');
-                const icon = choice.querySelector('.choice-icon');
-                const onclick = choice.getAttribute('onclick');
-                if (onclick.includes('invoice')) icon.textContent = '📄';
-                else if (onclick.includes('sales-receipt')) icon.textContent = '🧾';
-                else if (onclick.includes('estimate')) icon.textContent = '📋';
-                else if (onclick.includes('bill')) icon.textContent = '💳';
-                else if (onclick.includes('purchase-order')) icon.textContent = '📝';
-                else if (onclick.includes('enter-bill')) icon.textContent = '📑';
-                else if (onclick.includes('write-check')) icon.textContent = '✍️';
-                else if (onclick.includes('receive-payment')) icon.textContent = '💵';
-                else if (onclick.includes('deposit')) icon.textContent = '🏦';
-                else if (onclick.includes('credit-memo')) icon.textContent = '📋';
-                else if (onclick.includes('balance-sheet')) icon.textContent = '⚖️';
-                else if (onclick.includes('ar-aging')) icon.textContent = '📊';
-                else if (onclick.includes('profit-loss')) icon.textContent = '📈';
-                else if (onclick.includes('cash-flow')) icon.textContent = '💸';
-            });
-
-            // Hide all feedback
-            document.querySelectorAll('.feedback').forEach(fb => {
-                fb.classList.remove('show', 'correct', 'incorrect');
-            });
-
-            // Disable all next buttons
-            for (let i = 1; i <= totalSteps; i++) {
-                document.getElementById(`nextBtn${i}`).disabled = true;
-            }
-
-            // Show intro
-            document.getElementById('intro').classList.add('active');
-            
-            // Reset progress
-            updateProgress();
         }
     </script>
 </body>
